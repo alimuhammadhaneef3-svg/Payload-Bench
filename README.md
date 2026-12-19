@@ -1,33 +1,20 @@
 # Payload Bench
 
-Design API scenarios. Generate tests. Catch frontend failures.
+**Design API scenarios. Generate tests. Catch frontend failures.**
 
-## Features
-- Supabase Auth (Login, Signup, Forgot/Reset Password)
-- OpenAPI 3.x JSON/YAML import & endpoint explorer
-- Live API browser console (with CORS/error handling)
-- Deterministic scenario engine (9 resilience categories)
-- Scenario Editor & Coverage Matrix
-- MSW, Vitest, and Playwright test generation + ZIP export
-- Usage & Limits dashboard
-- Row Level Security (RLS) on every table
+Payload Bench is a developer workbench for frontend engineers who build API-driven applications. It helps you import an OpenAPI specification, inspect endpoints, test real API responses, create realistic edge-case scenarios, and export ready-to-use MSW, Vitest, and Playwright test files.
 
-## Local Development
-1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY`
-3. `npm run dev`
+---
 
-## Tests
-`npm test` — runs Vitest unit tests for the scenario engine.
+## Why Payload Bench Exists
 
-## Build
-`npm run build` — outputs production files to `dist/`.
+Most frontend developers test their UI against the **happy path** — the successful API response.
 
-## Deployment (Cloudflare Pages)
-- Connect this repo to Cloudflare Pages
-- Framework preset: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
-- Add environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+For example, you build an Orders dashboard around this response:
+
+```json
+{
+  "orders": [
+    { "id": 101, "status": "completed", "total": 250 }
+  ]
+}
